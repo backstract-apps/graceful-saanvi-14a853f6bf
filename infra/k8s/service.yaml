@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: graceful-saanvi-14a853f6bf-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: graceful-saanvi-14a853f6bf
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

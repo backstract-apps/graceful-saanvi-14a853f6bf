@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: graceful-saanvi-14a853f6bf-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-b9b0c0-coll-ca8d8bacd4494850bee5158e0107bac0/ # e.g. /infallible-naveen-... graceful-saanvi-14a853f6bf/
+  scaleTargetRef:
+    name: graceful-saanvi-14a853f6bf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: graceful-saanvi-14a853f6bf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
